@@ -90,6 +90,43 @@ Three sensor modules are incorporated to monitor different environmental paramet
 | PMS5003 | PM2.5 particulate concentration | UART |
 | MH-Z19B | CO₂ concentration | UART |
 | SHT31 | Temperature and relative humidity | I²C |
+# ☀️ Solar-Powered Air Quality Monitor (Schematic Design)
+
+A sustainable, off-grid environmental monitoring system designed in **KiCad**. This schematic integrates solar energy harvesting, Li-ion battery management, dual-rail power regulation (5V & 3.3V), and multi-sensor UART/I2C interfacing with an ESP32 microcontroller.
+
+![Schematic Preview](schematic_preview.png)
+
+## 📋 System Architecture & Specifications
+* **Solar Input:** 6V / 5W Solar Panel with `1N5819` Schottky Diode for reverse-current protection
+* **Energy Storage:** 3.7V / 5000mAh Li-ion Battery managed by `TP4056` Charging Module
+* **Power Rails:**
+  * **+5V Rail:** `MT3608` DC-DC Boost Converter (Input: 3.0V–4.2V | Output: 5V / 2A Max)
+  * **+3.3V Rail:** `AMS1117-3.3` LDO Voltage Regulator (Input: 5V | Output: 3.3V / 800mA)
+* **Microcontroller:** `ESP32-WROOM-32 DevKit Module`
+
+## 🔌 Sensor & ESP32 Pin Mapping
+
+| Sensor | Parameter | Protocol | Power | Sensor Pin | ESP32 GPIO |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **PMS5003** | PM2.5 | UART1 | +5V | TX / RX | `GPIO16 (RX)` / `GPIO17 (TX)` |
+| **MH-Z19B** | CO₂ | UART2 | +5V | TX / RX | `GPIO26 (RX)` / `GPIO27 (TX)` |
+| **SHT31** | Temp & Humidity | I2C | +3.3V | SDA / SCL | `GPIO21 (SDA)` / `GPIO22 (SCL)` |
+
+## ⚡ Expected Electrical Characteristics
+
+| Stage / Rail | Input | Output | Behavior |
+| :--- | :--- | :--- | :--- |
+| **Solar Input (after 1N5819)** | 6.0 V | ~5.7 V DC | Reverse-current protected |
+| **Battery Charger (`TP4056`)** | 5.7 V | 3.7 V – 4.2 V | CC/CV Li-ion charging |
+| **5V Boost (`MT3608`)** | 3.7 V | **5.0 V ± 0.05 V** | Low ripple (<50 mV) |
+| **3.3V LDO (`AMS1117-3.3`)** | 5.0 V | **3.30 V ± 0.02 V** | Clean, noise-free DC |
+
+## 📂 Repository Contents
+* `Solar_Powered_Air_Quality_Monitor.kicad_pro` – KiCad Project File
+* `Solar_Powered_Air_Quality_Monitor.kicad_sch` – Complete Schematic File
+* `Solar_Powered_Air_Quality_Monitor.pdf` – High-resolution Printable Schematic
+* `schematic_preview.png` – Circuit Diagram Preview
+*
 
 ## 5. ESP32 Pin Configuration
 
