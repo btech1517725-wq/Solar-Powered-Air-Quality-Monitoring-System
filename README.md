@@ -89,12 +89,7 @@ Three sensor modules are incorporated to monitor different environmental paramet
 |---|---|---|
 | PMS5003 | PM2.5 particulate concentration | UART |
 | MH-Z19B | CO₂ concentration | UART |
-| SHT31 | Temperature and relative humidity | I²C |
-# ☀️ Solar-Powered Air Quality Monitor (Schematic Design)
-
-A sustainable, off-grid environmental monitoring system designed in **KiCad**. This schematic integrates solar energy harvesting, Li-ion battery management, dual-rail power regulation (5V & 3.3V), and multi-sensor UART/I2C interfacing with an ESP32 microcontroller.
-
-![Schematic Preview](schematic_preview.png)
+| SHT31 | Temperature and relative humidity | I²C
 
 ## 📋 System Architecture & Specifications
 * **Solar Input:** 6V / 5W Solar Panel with `1N5819` Schottky Diode for reverse-current protection
