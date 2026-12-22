@@ -116,13 +116,6 @@ Three sensor modules are incorporated to monitor different environmental paramet
 | **5V Boost (`MT3608`)** | 3.7 V | **5.0 V ± 0.05 V** | Low ripple (<50 mV) |
 | **3.3V LDO (`AMS1117-3.3`)** | 5.0 V | **3.30 V ± 0.02 V** | Clean, noise-free DC |
 
-## 📂 Repository Contents
-* `Solar_Powered_Air_Quality_Monitor.kicad_pro` – KiCad Project File
-* `Solar_Powered_Air_Quality_Monitor.kicad_sch` – Complete Schematic File
-* `Solar_Powered_Air_Quality_Monitor.pdf` – High-resolution Printable Schematic
-* `schematic_preview.png` – Circuit Diagram Preview
-*
-
 ## 5. ESP32 Pin Configuration
 
 The proposed GPIO allocation is shown below.
