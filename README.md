@@ -144,6 +144,10 @@ The schematic, developed in KiCad, is organised into functional blocks: solar in
 ```
 Solar-Powered-Air-Quality-Monitoring-System/
 ├── README.md
+├── Solar_Air_Quality_Monitor.ino
+├── Solar_Powered_Air_Quality_Monitor.kicad_sch
+├── Solar_Powered_Air_Quality_Monitor.pdf
+├── Solar_Powered_Air_Quality_Monitor.proj
 ├── System_Architecture.png
 ├── system schematic_preview.png
 ├── 5V_Boost_Waveform.png
