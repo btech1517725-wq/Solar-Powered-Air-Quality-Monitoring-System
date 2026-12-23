@@ -155,7 +155,7 @@ Solar-Powered-Air-Quality-Monitoring-System/
 
 The Solar-Powered Air Quality Monitoring System presents an integrated approach to sustainable environmental electronics by combining renewable energy, battery-based energy storage, voltage regulation, embedded processing, and multi-parameter environmental sensing. By integrating PM2.5, CO₂, temperature, and humidity sensing with an ESP32-based controller, the proposed system establishes a foundation for intelligent and connected environmental monitoring applications.
 
----
+--
 
 ## Author
 
