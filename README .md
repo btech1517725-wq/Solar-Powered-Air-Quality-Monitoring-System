@@ -159,7 +159,7 @@ The Solar-Powered Air Quality Monitoring System presents an integrated approach 
 
 ## Author
 
-**Raunak**
+*Raunak*
 
 B.Tech – Electronics and Communication Engineering
 Birla Institute of Technology, Mesra
