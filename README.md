@@ -168,6 +168,6 @@ The Solar-Powered Air Quality Monitoring System presents an integrated approach 
 B.Tech – Electronics and Communication Engineering
 Birla Institute of Technology, Mesra
 
-**Project Domain:** VLSI & Embedded Electronics | Renewable Energy | Environmental Monitoring
+**Project Domain:** VLSI & Embedded Electronics | Renewable Energy | Environmental Monitoring | Embedded Systems | Power Electronics | Renewable Energy | Environmental Monitoring
 
 **Designed using:** KiCad
