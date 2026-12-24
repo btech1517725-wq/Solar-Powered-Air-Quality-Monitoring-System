@@ -98,7 +98,22 @@ The schematic, developed in KiCad, is organised into functional blocks: solar in
 | Battery Charger (TP4056) | 5.7 V | 3.7 V – 4.2 V | CC/CV Li-ion charging |
 | 5V Boost (MT3608) | 3.7 V | 5.0 V ± 0.05 V | Low ripple (<50 mV) |
 | 3.3V LDO (AMS1117-3.3) | 5.0 V | 3.30 V ± 0.02 V | Clean, noise-free DC |
+## Power Budget Analysis
 
+| Component | Supply | Current |
+|---|---|---|
+| PMS5003 | 5V | 100 mA |
+| MH-Z19B | 5V | 85 mA |
+| ESP32-WROOM-32 | 3.3V | 80 mA |
+| SHT31 | 3.3V | 0.6 mA |
+| **Total (5V rail)** | | **~265 mA** |
+
+Battery backup estimation:
+- Output power = 5V x 0.265A = 1.33W
+- Battery input power (85% boost efficiency) = 1.56W
+- Battery current = 1.56W / 3.7V = 420mA
+- Usable capacity (80% of 5000mAh) = 4000mAh
+- **Estimated backup = 9.5 hours without sunlight**
 ## 8. Design Methodology
 
 1. Identification of system requirements and electrical specifications.
