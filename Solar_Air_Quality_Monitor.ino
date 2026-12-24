@@ -46,6 +46,25 @@ int readCO2() {
   return (resp[2] << 8) | resp[3];     // CO2, ppm
 }
 
+// ---------- AQI Calculation (CPCB, India) ----------
+float calculateAQI(float pm25) {
+  if (pm25 <= 30)  return pm25 * 50.0 / 30.0;
+  if (pm25 <= 60)  return 50  + (pm25 - 30)  * 50.0  / 30.0;
+  if (pm25 <= 90)  return 100 + (pm25 - 60)  * 100.0 / 30.0;
+  if (pm25 <= 120) return 200 + (pm25 - 90)  * 100.0 / 30.0;
+  if (pm25 <= 250) return 300 + (pm25 - 120) * 100.0 / 130.0;
+  return 400 + (pm25 - 250) * 100.0 / 130.0;
+}
+
+String aqiCategory(float aqi) {
+  if (aqi <= 50)  return "Good";
+  if (aqi <= 100) return "Satisfactory";
+  if (aqi <= 200) return "Moderate";
+  if (aqi <= 300) return "Poor";
+  if (aqi <= 400) return "Very Poor";
+  return "Severe";
+}
+
 void setup() {
   Serial.begin(115200);
   pmsSerial.begin(9600, SERIAL_8N1, PMS_RX, PMS_TX);
@@ -63,10 +82,28 @@ void loop() {
   float temp = sht31.readTemperature();
   float hum  = sht31.readHumidity();
 
-  Serial.print("PM2.5: "); Serial.print(pm25); Serial.print(" ug/m3 | ");
-  Serial.print("CO2: ");   Serial.print(co2);  Serial.print(" ppm | ");
-  Serial.print("Temp: ");  Serial.print(temp); Serial.print(" C | ");
-  Serial.print("Humidity: "); Serial.print(hum); Serial.println(" %");
+  Serial.print("PM2.5: ");
+  if (pm25 >= 0) { Serial.print(pm25); Serial.print(" ug/m3"); }
+  else           { Serial.print("No Data"); }
+  Serial.print(" | ");
 
-  delay(2000);
-}
+  Serial.print("AQI: ");
+  if (pm25 >= 0) {
+    float aqi = calculateAQI(pm25);
+    Serial.print(aqi, 0);
+    Serial.print(" (");
+    Serial.print(aqiCategory(aqi));
+    Serial.print(")");
+  } else {
+    Serial.print("No Data");
+  }
+  Serial.print(" | ");
+
+  Serial.print("CO2: ");
+  if (co2 >= 0) { Serial.print(co2); Serial.print(" ppm"); }
+  else          { Serial.print("No Data"); }
+  Serial.print(" | ");
+
+  Serial.print("Temp: ");
+  if (!isnan(temp)) { Serial.print(temp); Serial.print(" C"); }
+  else
