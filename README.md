@@ -98,7 +98,7 @@ The schematic, developed in KiCad, is organised into functional blocks: solar in
 | Battery Charger (TP4056) | 5.7 V | 3.7 V – 4.2 V | CC/CV Li-ion charging |
 | 5V Boost (MT3608) | 3.7 V | 5.0 V ± 0.05 V | Low ripple (<50 mV) |
 | 3.3V LDO (AMS1117-3.3) | 5.0 V | 3.30 V ± 0.02 V | Clean, noise-free DC |
-## Power Budget Analysis
+7.1 ## Power Budget Analysis
 
 | Component | Supply | Current |
 |---|---|---|
