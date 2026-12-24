@@ -89,6 +89,19 @@ The schematic, developed in KiCad, is organised into functional blocks: solar in
 ### 6.3 Final Result
 
 <p align="center"><img src="Final_Result.png" alt="Final Result" width="900"></p>
+### 6.4 AQI Calculation
+
+Air Quality Index is calculated from PM2.5 concentration using
+CPCB (Central Pollution Control Board, India) breakpoints:
+
+| PM2.5 (ug/m3) | AQI Range | Category |
+|---|---|---|
+| 0 - 30 | 0 - 50 | Good |
+| 31 - 60 | 51 - 100 | Satisfactory |
+| 61 - 90 | 101 - 200 | Moderate |
+| 91 - 120 | 201 - 300 | Poor |
+| 121 - 250 | 301 - 400 | Very Poor |
+| 251+ | 401 - 500 | Severe |
 
 ## 7. Electrical Characteristics
 
