@@ -88,9 +88,9 @@ The schematic, developed in KiCad, is organised into functional blocks: solar in
 
 ### 6.3 Final Result
 
-<p align="center"><img src="Final_Result.png" alt="Final Result" width="900"></p>
-### 6.4 AQI Calculation
+<p align="center"><img src="Final_Result.png" alt="Final Result" width="900"></p> 
 
+### 6.4 AQI Calculation
 Air Quality Index is calculated from PM2.5 concentration using
 CPCB (Central Pollution Control Board, India) breakpoints:
 
